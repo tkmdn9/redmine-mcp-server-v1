@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "redmine": {
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "source /path/to/venv/bin/activate && python /path/to/src/server.py"
+      ],
+      "env": {
+        "REDMINE_BASE_URL": "http://localhost:3000",
+        "REDMINE_API_KEY": "YOUR_API_KEY",
+        "VECTOR_DB_TYPE": "qdrant",
+        "VECTOR_DB_HOST": "localhost",
+        "VECTOR_DB_PORT": "6333",
+        "QDRANT_COLLECTION_NAME": "redmine_issues",
+        "OPENAI_API_KEY": "YOUR_OPENAI_API_KEY"
+      }
+    }
+  }
+}
