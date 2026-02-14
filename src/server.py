@@ -19,6 +19,55 @@ load_dotenv(project_root / ".env")
 mcp = FastMCP("Redmine MCP Server")
 
 
+@mcp.prompt()
+def triage_bug_report(error_log: str) -> str:
+    """バグ報告を受け取り、Redmine調査を行うためのプロンプト"""
+    return f"""
+    以下のエラーログについて、Redmineの既存チケットを調査し、適切な対応を提案してください。
+
+    エラーログ:
+    {error_log}
+
+    手順:
+    1. search_similar_issues ツールを使って、エラーメッセージに関連する過去のチケットを探してください。
+    2. もし既存のチケットが見つかった場合:
+       - そのチケットIDとステータス、解決策（もしあれば）をユーザーに報告してください。
+       - 必要であれば update_issue で「再発」のコメントを追加することを提案してください。
+    3. もし既存のチケットが見つからなかった場合:
+       - 新規バグとして登録することを提案してください。
+       - create_issue ツールを使用する際の推奨パラメータ（件名、説明）を作成してください。
+         件名は「[Bug] エラー内容の要約」としてください。
+    """
+
+
+@mcp.prompt()
+def feature_request_spec(user_request: str) -> str:
+    """機能追加の要望をRedmineチケットとして起票するための仕様定義プロンプト"""
+    return f"""
+    ユーザーからの以下の要望を元に、開発チームが実装可能なRedmineチケットを作成する準備をしてください。
+
+    ユーザーの要望:
+    {user_request}
+
+    手順:
+    1. search_issues ツールを使って、類似の機能要望が既に存在しないか確認してください。
+    2. 要望を以下のフォーマットで構造化し、create_issue ツールの引数として使える形に整えてください。
+       
+       件名: [Feature] {{user_requestから短い要約}}
+       説明:
+       ## 概要
+       (要望の背景と目的)
+       
+       ## 要件
+       - (具体的な機能要件の箇条書き)
+       
+       ## 受入条件
+       - (完了とみなす条件)
+       
+    3. 構造化した内容を提示し、ユーザーに「この内容でチケットを作成して良いか」確認してください。
+    """
+
+
 @mcp.tool()
 async def get_issue(issue_id: int) -> str:
     """Redmineからチケット情報を取得する.

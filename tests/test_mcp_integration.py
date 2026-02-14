@@ -47,6 +47,18 @@ async def run():
                     print(f"Error: Missing tools: {missing_tools}")
                     sys.exit(1)
                 
+                # プロンプト一覧取得・確認
+                print("Fetching prompt list...")
+                prompts = await session.list_prompts()
+                prompt_names = [p.name for p in prompts.prompts]
+                print(f"Prompts available: {prompt_names}")
+                
+                required_prompts = ["triage_bug_report", "feature_request_spec"]
+                missing_prompts = [p for p in required_prompts if p not in prompt_names]
+                if missing_prompts:
+                    print(f"Error: Missing prompts: {missing_prompts}")
+                    sys.exit(1)
+                
                 # ツール実行テスト (プロジェクト一覧)
                 print("Testing 'list_projects' tool...")
                 result = await session.call_tool("list_projects", arguments={"limit": 5})
