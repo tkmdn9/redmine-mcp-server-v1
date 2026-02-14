@@ -7,7 +7,7 @@
         "source /path/to/venv/bin/activate && python /path/to/src/server.py"
       ],
       "env": {
-        "REDMINE_BASE_URL": "http://localhost:3000",
+        "REDMINE_BASE_URL": "http://localhost:3001",
         "REDMINE_API_KEY": "YOUR_API_KEY",
         "VECTOR_DB_TYPE": "qdrant",
         "VECTOR_DB_HOST": "localhost",

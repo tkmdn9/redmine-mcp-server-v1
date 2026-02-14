@@ -10,6 +10,13 @@ dependencies = [
     "mcp>=1.0.0",
     "qdrant-client>=1.7.0",
     "openai>=1.10.0",
+    "langgraph>=0.0.10",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "fastapi",
+    "uvicorn",
+    "jinja2",
+    "python-multipart",
 ]
 
 [project.optional-dependencies]

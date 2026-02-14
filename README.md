@@ -10,6 +10,7 @@ Model Context Protocol (MCP) に対応しており、Claude DesktopやClaude Cod
 - **RAG類似検索**: 「ログインエラーに関するチケット」のように、意味に基づいた検索が可能です。
 - **MCP対応**: Claude DesktopなどのMCPクライアントからツールとして利用できます。
 - **Claude Code対応**: ターミナル上のAIコーディングアシスタントから直接Redmineを操作できます。
+- **マルチエージェント連携 (LangGraph)**: 監督エージェント（Supervisor）が複数の作業員エージェントを指揮し、複雑な要求を自律的に解決します。
 
 ## 🚀 機能一覧とチャット例
 
@@ -38,6 +39,25 @@ Claude Desktopの「Prompts」機能から、以下の定型業務フローを�
 1. チャット入力欄の右側にある「✨ (Prompts)」アイコンをクリックします。
 2. リストから `triage_bug_report` などを選択します。
 3. 必要な情報（エラーログなど）を入力して送信します。
+
+## 🤖 マルチエージェント・システム (LangGraph)
+
+本プロジェクトには、LangGraphを用いた高度な自律型エージェント機能が組み込まれています。
+
+### 構成
+- **Supervisor (監督官)**: ユーザーの抽象的な要望を具体タスクに分解し、適切なエージェントに指示を出します。
+- **RedmineAgent (実務担当)**: MCPツール（API・RAG）を駆使してRedmineの調査・操作を実際に行います。
+
+### 実行方法 (CLI)
+エージェントチームとチャット形式で対話できます：
+```bash
+./venv/bin/python main_agent.py
+```
+
+デバッグや動作確認用のストリーミング実行：
+```bash
+./venv/bin/python src/test_agent_flow.py
+```
 
 ## 🛠 セットアップ
 
@@ -155,6 +175,9 @@ Claude Desktopの設定ファイルにMCPサーバーを登録します。
   - `redmine_client.py`: Redmine APIクライアント
   - `server.py`: MCPサーバー実装
   - `rag/`: RAG関連ロジック (Embedding, VectorStore)
+  - `agents/`: 各種エージェント定義 (Supervisor, RedmineAgent)
+  - `graph.py`: LangGraphワークフロー定義
+  - `mcp_client/`: サーバーと接続するためのMCPクライアント実装
 - `skills/`: Claude Code用スキル定義
 - `scripts/`: ユーティリティスクリプト (インデックス作成など)
 - `tests/`: テストコード

@@ -1,5 +1,6 @@
 import asyncio
 import sys
+import os
 from pathlib import Path
 
 # プロジェクトルートの解決
@@ -15,9 +16,9 @@ async def run():
     print(f"Server script path: {server_script}")
     
     server_params = StdioServerParameters(
-        command="python",
+        command=sys.executable,
         args=[str(server_script)],
-        env=None
+        env=sys.modules['os'].environ.copy()
     )
 
     try:
